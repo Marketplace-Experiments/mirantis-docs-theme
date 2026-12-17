@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mirantis-docs-theme"
+version = "0.1.0"
+description = "Shared header, night mode, analytics and error monitoring for the Mirantis docs sites"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5,<9.6"]
+
+[project.entry-points."mkdocs.plugins"]
+mirantis-docs-theme = "mirantis_docs_theme.plugin:MirantisDocsTheme"
+
+[tool.setuptools]
+packages = ["mirantis_docs_theme"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+mirantis_docs_theme = ["overrides/**/*"]
